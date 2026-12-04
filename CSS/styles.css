@@ -1,0 +1,418 @@
+:root {
+    --paper: #fbf8f1;
+    --paper-2: #f2ecdf;
+    --ink: #2a2420;
+    --ink-soft: #4b4136;
+    --muted: #877c6e;
+    --accent: #9a4a2e;
+    --accent-dark: #763620;
+    --green: #5b6a3a;
+    --line: rgba(60, 45, 30, .15);
+
+    --bg-a: #f4efe5;
+    --bg-b: #e4dccb;
+    --bg-c: #cfc4ad;
+
+    --serif: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: "Inter", "Helvetica Neue", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+    --mag-progress: 0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--sans);
+    color: var(--ink);
+    background:
+        radial-gradient(1400px 820px at 50% 28%, var(--bg-a) 0%, var(--bg-b) 58%, var(--bg-c) 100%) fixed;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.header {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px clamp(16px, 3vw, 44px);
+    border-bottom: 1px solid var(--line);
+    background: rgba(251, 247, 239, .62);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.logo {
+    font: 800 20px/1 var(--serif);
+    letter-spacing: .16em;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.header-label {
+    flex: 1;
+    text-align: center;
+    font: 500 10.5px/1.4 var(--sans);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.fullscreen-button {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .7);
+    color: var(--ink);
+    font: 600 11px/1 var(--sans);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s, transform .15s, box-shadow .2s;
+}
+
+.fullscreen-button:hover {
+    background: #fff;
+    box-shadow: 0 6px 16px -8px rgba(60, 40, 20, .4);
+}
+
+.fullscreen-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.main-container {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 1800px;
+    min-height: 540px;
+    margin: 0 auto;
+    padding: 6px clamp(14px, 3vw, 44px) 12px;
+    display: grid;
+    grid-template-columns: minmax(250px, 330px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "intro book"
+        "intro controls";
+    column-gap: clamp(12px, 2.4vw, 36px);
+}
+
+.magazine-intro {
+    grid-area: intro;
+    align-self: center;
+    padding: 12px 0;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font: 600 10.5px/1 var(--sans);
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.eyebrow::before {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: currentColor;
+}
+
+.magazine-intro h1 {
+    margin: 18px 0 18px;
+    font: 500 clamp(40px, 4.4vw, 62px)/1.02 var(--serif);
+    letter-spacing: -.01em;
+    color: var(--ink);
+}
+
+.magazine-intro h1 span {
+    display: inline-block;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.magazine-intro p {
+    margin: 0;
+    max-width: 30ch;
+    font: 400 15px/1.7 var(--sans);
+    color: var(--ink-soft);
+}
+
+.magazine-intro p::before {
+    content: "";
+    display: block;
+    width: 54px;
+    height: 2px;
+    margin-bottom: 18px;
+    background: var(--accent);
+}
+
+.book-section {
+    grid-area: book;
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+}
+
+.book-controls {
+    grid-area: controls;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 10px 0 12px;
+}
+
+.book-controls button {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .74);
+    color: var(--ink);
+    font: 600 11.5px/1 var(--sans);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 13px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, .85) inset,
+        0 8px 18px -10px rgba(60, 40, 20, .45);
+    transition: transform .15s, background .2s, box-shadow .2s, opacity .2s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.book-controls button:hover:not(:disabled) {
+    background: #fff;
+    transform: translateY(-1px);
+}
+
+.book-controls button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.book-controls button:disabled {
+    opacity: .38;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.book-controls button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+#previousButton::before {
+    content: "\2190";
+    font-size: 14px;
+    letter-spacing: 0;
+}
+
+#nextButton::after {
+    content: "\2192";
+    font-size: 14px;
+    letter-spacing: 0;
+}
+
+#pageIndicator {
+    min-width: 200px;
+    text-align: center;
+    font: 600 11.5px/1 var(--sans);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+}
+
+.book-controls::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: min(380px, 62%);
+    height: 2px;
+    transform: translateX(-50%);
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent) calc(var(--mag-progress) * 100%), rgba(60, 45, 30, .16) 0);
+    transition: background .3s;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px clamp(16px, 3vw, 44px);
+    border-top: 1px solid var(--line);
+    font: 500 10px/1.4 var(--sans);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+html.mag-fs .header,
+html.mag-fs .footer,
+html.mag-fs .magazine-intro {
+    display: none;
+}
+
+html.mag-fs .main-container {
+    max-width: none;
+    padding-top: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "book"
+        "controls";
+}
+
+html.mag-pseudo-fs body {
+    overflow: hidden;
+}
+
+html.mag-pseudo-fs .main-container {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    min-height: 0;
+    background: radial-gradient(1400px 820px at 50% 28%, var(--bg-a) 0%, var(--bg-b) 58%, var(--bg-c) 100%);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1080px) {
+    .main-container {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+            "intro"
+            "book"
+            "controls";
+    }
+
+    .magazine-intro {
+        text-align: center;
+        padding: 6px 0 2px;
+    }
+
+    .eyebrow {
+        justify-content: center;
+    }
+
+    .eyebrow::before {
+        display: none;
+    }
+
+    .magazine-intro h1 {
+        margin: 8px 0 0;
+        font-size: clamp(26px, 5.2vw, 40px);
+    }
+
+    .magazine-intro h1 br {
+        display: none;
+    }
+
+    .magazine-intro p {
+        display: none;
+    }
+}
+
+@media (max-width: 720px) {
+    .header-label {
+        display: none;
+    }
+
+    .header {
+        padding: 10px 14px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .book-controls {
+        gap: 8px;
+    }
+
+    .book-controls button {
+        padding: 12px 16px;
+        letter-spacing: .1em;
+    }
+
+    #pageIndicator {
+        min-width: 0;
+        flex: 1;
+        font-size: 10.5px;
+        letter-spacing: .14em;
+    }
+
+    .footer {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .footer span:last-child {
+        display: none;
+    }
+
+    .main-container {
+        min-height: 480px;
+    }
+}
+
+@media (max-height: 560px) {
+    .magazine-intro {
+        display: none;
+    }
+
+    .main-container {
+        grid-template-rows: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "book"
+            "controls";
+        min-height: 420px;
+    }
+
+    .footer {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+    }
+}
