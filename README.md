@@ -13,10 +13,10 @@
 
 ### Estructura del proyecto
 
+
 Tochatlaco-Digital/
 │
 ├── assets/
-│   │
 │   └── images/
 │       ├── capilla.jpg
 │       ├── fachada.jpg
@@ -25,18 +25,22 @@ Tochatlaco-Digital/
 │       ├── maguey.jpg
 │       ├── patio.jpg
 │       └── portada.jpg
-|
-├── css/
-│   ├── styles.css
-│   └── flipbook.css
 │
-├── js/
+├── CSS/
+│   ├── flipbook.css
+│   └── styles.css
+│
+├── Js/
 │   ├── app.js
 │   └── magazine.js
 │
 ├── index.html
-├── README.md
-└── LICENSE
+├── LICENSE
+└── README.md
+
+### Enlace de la Revista
+
+- https://miguelaz-mx.github.io/Proyecto-escolar-PAEC/
 
 ### Autor
 

@@ -6,12 +6,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="descripcion" content="Revista Electronica Sobre la historia y la Cultura de la Hacienda San Antonio Tochalaco, Zempoala, Hidalgo.">
+    <meta name="descripcion" content="Revista Electrónica sobre la historia y la Cultura de la Hacienda San Antonio Tochalaco, Zempoala, Hidalgo.">
 
-    <title>San Antonio Tochatlaco | Revista Electronica</title>
+    <title>San Antonio Tochatlaco | Revista Electrónica</title>
 
     <link rel="stylesheet" href="CSS/styles.css">
     <link rel="stylesheet" href="CSS/flipbook.css">
+
+    <!-- estilos para las secciones nuevas (prefijo x-) -->
+    <style>
+        .x-dl { margin: 8px 0; font-size: 0.85em; line-height: 1.35; }
+        .x-dl div { display: flex; gap: 8px; padding: 4px 0; border-bottom: 1px solid rgba(139, 94, 60, 0.3); }
+        .x-dl dt { font-weight: 700; min-width: 38%; margin: 0; }
+        .x-dl dd { margin: 0; }
+        .x-table { width: 100%; border-collapse: collapse; font-size: 0.8em; margin: 8px 0; }
+        .x-table th, .x-table td { border: 1px solid rgba(139, 94, 60, 0.4); padding: 5px 6px; text-align: left; }
+        .x-table th { background: rgba(107, 122, 58, 0.18); }
+        .x-pending { font-style: italic; opacity: 0.7; }
+        .x-btn { display: inline-block; margin-top: 10px; padding: 9px 16px; background: #6b7a3a; color: #fff !important;
+                 border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 0.85em; border: 0; cursor: pointer; }
+        .x-btn:hover { background: #55612d; }
+        .x-steps { margin: 8px 0 8px 18px; padding: 0; font-size: 0.88em; line-height: 1.4; }
+        .x-route { list-style: none; margin: 10px 0; padding: 0; font-size: 0.88em; }
+        .x-route li { padding: 6px 0 6px 14px; border-left: 3px solid #6b7a3a; margin-bottom: 4px; }
+        .x-carousel { position: relative; margin: 8px 0; }
+        .x-carousel img { width: 100%; height: 190px; object-fit: cover; display: none; }
+        .x-carousel img.active { display: block; }
+        .x-carousel-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 0.8em; }
+        .x-carousel-nav button { padding: 4px 12px; cursor: pointer; }
+        .x-video { width: 100%; height: 150px; border: 0; margin-top: 8px; }
+        .x-team { list-style: none; padding: 0; margin: 8px 0; font-size: 0.88em; }
+        .x-team li { padding: 4px 0; border-bottom: 1px solid rgba(139, 94, 60, 0.3); }
+        .x-share { background: transparent; color: inherit; border: 1px solid currentColor; padding: 4px 12px; cursor: pointer; border-radius: 4px; }
+    </style>
 
 </head>
 
@@ -72,7 +99,7 @@
                     <div class="page-content cover-content">
 
                         <span class="cover-category">
-                            PATROMONIO · ZEMPOALA · HIDALGO
+                            PATRIMONIO · ZEMPOALA · HIDALGO
                         </span>
 
                         <img
@@ -93,8 +120,46 @@
                         </p>
 
                         <span class="cover-edition">
-                            REVISYA ELECTRONIA · PAEC
+                            REVISTA ELECTRÓNICA · PAEC · 5206
                         </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- carta editorial -->
+
+                <div class="page">
+
+                    <div class="page-content">
+
+                        <span class="page-category">CARTA EDITORIAL</span>
+
+                        <h2 class="page-title">
+                            Bienvenido a un viaje en el tiempo.
+                        </h2>
+
+                        <p class="page-text">
+                            Querido lector: esta revista nace del interés de un 
+                            estudiante por conocer, preservar y compartir la memoria
+                            de la Hacienda San Antonio Tochatlaco, en Zempoala, Hidalgo.
+                        </p>
+
+                        <p class="page-text">
+                            Te invito a recorrer sus muros, su tinacal, sus magueyes y
+                            su historia como si viajaras al pasado, para descubrir cómo
+                            vivían y trabajaban quienes dieron forma a este paisaje.
+                        </p>
+
+                        <p class="page-text">
+                            Conocer su patrimonio es el primer paso para cuidarlo.
+                            Gracias por acompañarnos en esta ruta.
+                        </p>
+
+                        <p class="page-text"><em>— Miguel Angel</em></p>
+
+                        <span class="page-number">02</span>
 
                     </div>
 
@@ -140,7 +205,39 @@
                             este patrimonio.
                         </p>
 
-                        <span class="page-number">02</span>
+                        <span class="page-number">03</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ficha técnica -->
+
+                <div class="page">
+
+                    <div class="page-content">
+
+                        <span class="page-category">FICHA TÉCNICA</span>
+
+                        <h2 class="page-title">
+                            Hacienda San Antonio Tochatlaco
+                        </h2>
+
+                        <dl class="x-dl">
+                            <div><dt>Nombre oficial</dt><dd>Hacienda de San Antonio Tochatlaco (alias Mazatepec)</dd></div>
+                            <div><dt>Registro más antiguo</dt><dd>1792 (siglo XVIII)</dd></div>
+                            <div><dt>Tipo de hacienda</dt><dd>Pulquera</dd></div>
+                            <div><dt>Estatus actual</dt><dd>Turismo, eventos y producciones audiovisuales</dd></div>
+                            <div><dt>Ubicación</dt><dd>Zempoala, Hidalgo, México</dd></div>
+                            <div><dt>Horario</dt><dd class="x-pending">11AM-3PM</dd></div>
+                            <div><dt>Costo de entrada</dt><dd class="x-pending">$150</dd></div>
+                            <div><dt>Contacto</dt><dd class="x-pending">55 1246 6843</dd></div>
+                        </dl>
+
+                        <a class="x-btn" href="https://www.google.com/maps/search/?api=1&query=Hacienda+San+Antonio+Tochatlaco+Zempoala+Hidalgo" target="_blank" rel="noopener">📍 Cómo llegar (Google Maps)</a>
+
+                        <span class="page-number">04</span>
 
                     </div>
 
@@ -156,7 +253,7 @@
                         <span class="page-category">01 · HISTORIA</span>
 
                         <h2 class="page-title">
-                            Origen y Evulucion de la Hacienda San Antonio Tochalaco.
+                            Origen y evolución de la Hacienda San Antonio Tochalaco.
                         </h2>
 
                         <img
@@ -193,7 +290,7 @@
 
                         </div>
 
-                        <span class="page-number">03</span>
+                        <span class="page-number">05</span>
 
                     </div>
 
@@ -238,7 +335,47 @@
                             en su interior.
                         </p>
 
-                        <span class="page-number">04</span>
+                        <span class="page-number">06</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AGREGADO: tinacal y energía en los procesos -->
+
+                <div class="page">
+
+                    <div class="page-content">
+
+                        <span class="page-category">PROCESO PRODUCTIVO</span>
+
+                        <h2 class="page-title">
+                            El tinacal: donde nacía el pulque.
+                        </h2>
+
+                        <p class="page-text">
+                            El tinacal era el espacio industrial más importante de una
+                            hacienda pulquera: un salón amplio donde se depositaba y
+                            fermentaba el aguamiel en tinas.
+                        </p>
+
+                        <ol class="x-steps">
+                            <li>Los tlachiqueros raspaban el maguey y recolectaban el aguamiel.</li>
+                            <li>El aguamiel se transportaba al tinacal.</li>
+                            <li>Se colocaba en tinas con una semilla (pulque ya fermentado).</li>
+                            <li>La fermentación transformaba los azúcares en alcohol.</li>
+                            <li>El pulque se enviaba a su mercado.</li>
+                        </ol>
+
+                        <p class="page-text">
+                            En términos de energía, la fermentación es un proceso en el que
+                            microorganismos convierten la energía química de los azúcares en
+                            alcohol, sin necesidad de maquinaria: trabajo humano, tiempo y
+                            temperatura.
+                        </p>
+
+                        <span class="page-number">07</span>
 
                     </div>
 
@@ -283,7 +420,7 @@
                             20,000 litros diarios.
                         </p>
 
-                        <span class="page-number">05</span>
+                        <span class="page-number">08</span>
 
                     </div>
 
@@ -329,7 +466,44 @@
                             comerciales.
                         </p>
 
-                        <span class="page-number">06</span>
+                        <span class="page-number">09</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- economía y gastronomía -->
+
+                <div class="page">
+
+                    <div class="page-content">
+
+                        <span class="page-category">ECONOMÍA LOCAL</span>
+
+                        <h2 class="page-title">
+                            Tradición del pulque y su impacto en Zempoala.
+                        </h2>
+
+                        <p class="page-text">
+                            Históricamente, la producción de pulque (hasta 20,000 litros
+                            diarios, según el informe municipal) generó empleo para
+                            tlachiqueros, peones y arrieros, y conectó a Zempoala con la
+                            Ciudad de México mediante el ferrocarril.
+                        </p>
+
+                        <p class="page-text">
+                            Hoy, la hacienda aporta a la economía del municipio a través de:
+                        </p>
+
+                        <ul class="x-steps">
+                            <li><strong>Eventos sociales</strong> (bodas, celebraciones).</li>
+                            <li><strong>Producciones audiovisuales</strong> (filmaciones).</li>
+                            <li><strong>Turismo y gastronomía local</strong> (pulque, platillos con maguey).</li>
+                            <li><strong>Artesanías</strong> <span class="x-pending">(Una histórica hacienda pulquera y museo)</span>.</li>
+                        </ul>
+
+                        <span class="page-number">10</span>
 
                     </div>
 
@@ -374,12 +548,149 @@
                             de la memoria colectiva.
                         </p>
 
-                        <span class="page-number">07</span>
+                        <a class="x-btn" href="https://www.google.com/maps/search/?api=1&query=Hacienda+San+Antonio+Tochatlaco+Zempoala+Hidalgo" target="_blank" rel="noopener">📍 Cómo llegar</a>
+
+                        <span class="page-number">11</span>
 
                     </div>
 
                 </div>
 
+
+                <!-- galería multimedia -->
+
+                <div class="page">
+
+                    <div class="page-content">
+
+                        <span class="page-category">GALERÍA MULTIMEDIA</span>
+
+                        <h2 class="page-title">
+                            Recorrido visual.
+                        </h2>
+
+                        <div class="x-carousel" id="xCarousel">
+                            <img class="active" src="assets/images/portada.jpg" alt="Hacienda San Antonio Tochatlaco">
+                            <img src="assets/images/patio.jpg" alt="Patio de la hacienda">
+                            <img src="assets/images/fachada.jpg" alt="Fachada de la hacienda">
+                            <img src="assets/images/capilla.jpg" alt="Capilla de la hacienda">
+                            <img src="assets/images/maguey.jpg" alt="Magueyes">
+                            <div class="x-carousel-nav">
+                                <button type="button" data-x-carousel="-1">‹</button>
+                                <span id="xCarouselCount">1 / 5</span>
+                                <button type="button" data-x-carousel="1">›</button>
+                            </div>
+                        </div>
+
+                        <!-- Video de YouTube sobre la hacienda tilin -->
+                        <iframe class="x-video" src="https://www.youtube.com/shorts/MNh6TyIGtmg"
+                            title="Video de la hacienda" allowfullscreen loading="lazy"></iframe>
+
+                        <span class="page-number">12</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- mapa de la ruta -->
+
+                <div class="page">
+
+                    <div class="page-content">
+
+                        <span class="page-category">EL MAPA DE LA RUTA</span>
+
+                        <h2 class="page-title">
+                            Cómo llegar a la hacienda.
+                        </h2>
+
+                        <ul class="x-route">
+                            <li><strong>Inicio:</strong> Ciudad de Pachuca de Soto, Hidalgo.</li>
+                            <li><strong>Trayecto:</strong> Rumbo al municipio de Zempoala </li>
+                            <li><strong>Destino:</strong> Hacienda San Antonio Tochatlaco.</li>
+                            <li><strong>Escala:</strong> Antigua estación Ánimas (ruta del ferrocarril).</li>
+                        </ul>
+
+                        <p class="page-text">
+                            Toca el botón para iniciar tu ruta desde tu celular.
+                        </p>
+
+                        <a class="x-btn" href="https://www.google.com/maps/search/?api=1&query=Hacienda+San+Antonio+Tochatlaco+Zempoala+Hidalgo" target="_blank" rel="noopener">🗺️ Abrir en Google Maps</a>
+
+                        <span class="page-number">13</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- directorio de servicios -->
+
+                <div class="page">
+
+                    <div class="page-content">
+
+                        <span class="page-category">DIRECTORIO DE SERVICIOS</span>
+
+                        <h2 class="page-title">
+                            Servicios y costos.
+                        </h2>
+
+                        <table class="x-table">
+                            <thead>
+                                <tr><th>Servicio</th><th>Costo</th>
+                            </thead>
+                            <tbody>
+                                <tr><td>Recorrido guiado</td><td class="x-pending">$150</td>
+                                <tr><td>Eventos sociales</td><td class="x-pending">$37,000</td>
+                                <tr><td>Hospedaje</td><td class="x-pending">$37,000</td>
+                            </tbody>
+                        </table>
+
+                        <p class="page-text x-pending">
+                            Teléfono / WhatsApp: 55 1246 6843
+                        </p>
+
+                        <span class="page-number">14</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- sección en inglés -->
+
+                <div class="page">
+
+                    <div class="page-content">
+
+                        <span class="page-category">TRAVEL GUIDE · ENGLISH</span>
+
+                        <h2 class="page-title">
+                            San Antonio Tochatlaco Hacienda
+                        </h2>
+
+                        <p class="page-text">
+                            Located in Zempoala, Hidalgo, this former pulque hacienda
+                            preserves the architectural and cultural memory of the region.
+                            Its earliest known record dates back to 1792.
+                        </p>
+
+                        <dl class="x-dl">
+                            <div><dt>Type</dt><dd>Historic pulque hacienda</dd></div>
+                            <div><dt>Highlights</dt><dd>Chapel, tinacal (fermentation hall), workers' houses</dd></div>
+                            <div><dt>Today</dt><dd>Tourism, events and film productions</dd></div>
+                            <div><dt>Key fact</dt><dd>Once produced up to 20,000 liters of pulque per day</dd></div>
+                        </dl>
+
+                        <a class="x-btn" href="https://www.google.com/maps/search/?api=1&query=Hacienda+San+Antonio+Tochatlaco+Zempoala+Hidalgo" target="_blank" rel="noopener">📍 Get directions</a>
+
+                        <span class="page-number">15</span>
+
+                    </div>
+
+                </div>
 
                 <!-- Yo mismo -->
 
@@ -398,7 +709,7 @@
                         >
 
                         <h2 class="page-title">
-                            Perfección estética e intelectual cortesía de el hermoso Miguelaz, (Miguel Angel).
+                            Perfección estética e intelectual cortesía de el hermoso Miguelaz, (Miguel Angel), del grupo 5206.
                         </h2>
 
                         <p class="page-text">
@@ -421,7 +732,7 @@
 
                         </div>
 
-                        <span class="page-number">08</span>
+                        <span class="page-number">17</span>
 
                     </div>
 
@@ -439,7 +750,7 @@
                         </span>
 
                         <h2 class="back-cover-title">
-                            La historia, aquitectura y memoria de la Hacienda San Antonio Tochalaco, Zempoala, Hidalgo.
+                            La historia, arquitectura y memoria de la Hacienda San Antonio Tochalaco, Zempoala, Hidalgo.
                         </h2>
 
                         <img
@@ -467,7 +778,7 @@
         <nav class="book-controls">
 
             <button id="previousButton" disabled>
-                Atras
+                Atrás
             </button>
 
             <span id="pageIndicator">
@@ -489,13 +800,43 @@
 
         <span>TOCHALACO DIGITAL</span>
 
-        <span>Revista Electronica de PAEC</span>
+        <span>Revista Electrónica de PAEC</span>
 
     </footer>
 
 
     <script src="Js/magazine.js"></script>
     <script src="Js/app.js"></script>
+
+    <!--  carrusel y botón compartir -->
+    <script>
+        (function () {
+            var idx = 0;
+            document.addEventListener('click', function (e) {
+                var nav = e.target.closest('[data-x-carousel]');
+                if (nav) {
+                    var imgs = document.querySelectorAll('#xCarousel img');
+                    if (!imgs.length) return;
+                    imgs[idx].classList.remove('active');
+                    idx = (idx + parseInt(nav.getAttribute('data-x-carousel'), 10) + imgs.length) % imgs.length;
+                    imgs[idx].classList.add('active');
+                    var c = document.getElementById('xCarouselCount');
+                    if (c) c.textContent = (idx + 1) + ' / ' + imgs.length;
+                    return;
+                }
+                if (e.target.closest('#xShareButton')) {
+                    var data = { title: document.title, url: window.location.href };
+                    if (navigator.share) {
+                        navigator.share(data).catch(function () {});
+                    } else if (navigator.clipboard) {
+                        navigator.clipboard.writeText(data.url).then(function () { alert('Enlace copiado'); });
+                    } else {
+                        prompt('Copia el enlace:', data.url);
+                    }
+                }
+            });
+        })();
+    </script>
 
 </body>
 

@@ -10,9 +10,11 @@
         peekX: 46,
         peekY: 40,
         edgeBand: 0.22,   
-        cornerY: 0.26,    
+        cornerY: 0.26,   
         dragSlop: 6
     };
+
+    /* utils */
 
     function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
     function lerp(a, b, t) { return a + (b - a) * t; }
@@ -36,10 +38,12 @@
         }
         return s + ')';
     }
+    function setInert(el, on) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }
     function isHard(el) { return !!el && el.getAttribute('data-density') === 'hard'; }
 
+    /* Matrices afines 2D con el mismo orden que CSS matrix(a,b,c,d,e,f) */
     var Mx = {
-        mul: function (m, n) { 
+        mul: function (m, n) { // m ∘ n  (aplica n primero)
             return [
                 m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1],
                 m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3],
@@ -63,6 +67,7 @@
         }
     };
 
+    // Recorta un polígono convexo por un semiplano. keepPositive: conserva s >= 0, s = (X - mid)·n
     function clipHalf(poly, mid, n, keepPositive) {
         var out = [], sg = keepPositive ? 1 : -1, len = poly.length;
         for (var i = 0; i < len; i++) {
@@ -78,10 +83,13 @@
         return out;
     }
 
+    // Matriz que lleva el espacio local de un degradado  al libro
     function gradMatrix(mid, dir) {
         var px = -dir[1], py = dir[0];
         return [dir[0], dir[1], px, py, mid[0] - 2000 * px, mid[1] - 2000 * py];
     }
+
+    /* carga de imágenes */
 
     function loadImage(img) {
         return new Promise(function (resolve) {
@@ -111,6 +119,8 @@
             }
         });
     }
+
+    /* clase */
 
     function MagazineFlip(container, options) {
         if (!(this instanceof MagazineFlip)) return new MagazineFlip(container, options);
@@ -142,6 +152,8 @@
     }
 
     var P = MagazineFlip.prototype;
+
+    /* setup */
 
     P._setup = function () {
         var self = this;
@@ -208,13 +220,11 @@
         book.appendChild(this.hsL);
         book.appendChild(this.hsR);
 
+        this._prepareInteractive();
         this.faces = []; this.blanks = [];
         this.pages.forEach(function (page) {
             var face = div('mag-face');
-            face.setAttribute('aria-hidden', 'true');
-            var clone = page.cloneNode(true);
-            clone.setAttribute('aria-hidden', 'true');
-            face.appendChild(clone);
+            face.appendChild(page);
             var shade = div('mag-shade');
             face.appendChild(shade);
             face._shade = shade;
@@ -229,9 +239,45 @@
             self.blanks.push(blank);
         });
 
+        var endp = div('mag-face mag-face--endpaper');
+        endp.setAttribute('aria-hidden', 'true');
+        endp.appendChild(div('mag-endpaper'));
+        var es = div('mag-shade');
+        endp.appendChild(es);
+        endp._shade = es;
+        this.endpaper = endp;
+
         this.container.appendChild(vp);
     };
 
+    // Los iframes de YouTube /shorts/ no se pueden incrustar y recargan al mover hojas:
+    // se sustituyen por una tarjeta ligera que abre el video en YouTube.
+    P._prepareInteractive = function () {
+        var list = this.container.querySelectorAll('iframe');
+        Array.prototype.forEach.call(list, function (f) {
+            var src = f.getAttribute('src') || '';
+            var m = src.match(/(?:shorts\/|embed\/|[?&]v=|youtu\.be\/)([\w-]{6,})/);
+            if (!m) return;
+            var id = m[1];
+            f.removeAttribute('src');
+            f.style.display = 'none';
+            f.setAttribute('tabindex', '-1');
+            f.setAttribute('aria-hidden', 'true');
+            var a = document.createElement('a');
+            a.className = 'mag-video';
+            a.href = 'https://www.youtube.com/watch?v=' + id;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.setAttribute('aria-label', (f.getAttribute('title') || 'Video') + ' (se abre en YouTube)');
+            a.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)';
+            a.innerHTML = '<span class="mag-video-play" aria-hidden="true"></span><span class="mag-video-label">Ver video en YouTube</span>';
+            f.parentNode.insertBefore(a, f.nextSibling);
+        });
+    };
+
+    /* modo / hojas */
+
+    // Decide modo doble / una página con histéresis. Devuelve true si cambia.
     P._evalMode = function (first) {
         var cw = this.container.clientWidth, ch = this.container.clientHeight;
         if (!cw || !ch) { if (first) this.mode = 'double'; return false; }
@@ -249,18 +295,24 @@
         if (this.leaves) this.leaves.forEach(function (l) {
             if (l.wrap && l.wrap.parentNode) l.wrap.parentNode.removeChild(l.wrap);
         });
-        this.faces.concat(this.blanks).forEach(function (f) {
+        this.faces.concat(this.blanks, [this.endpaper]).forEach(function (f) {
             f.removeAttribute('style');
+            f.removeAttribute('inert');
             f._shade.removeAttribute('style');
             f.classList.remove('is-left', 'is-right');
             self.book.appendChild(f);
         });
         this.leaves = [];
-        var i;
+        var i, k;
         if (this.mode === 'double') {
-            for (i = 0; i < n; i += 2) this._mkLeaf(this.leaves.length, i, i + 1 < n ? i + 1 : -1, false);
+            for (i = 0; i < n; i += 2) {
+                k = this.leaves.length;
+                if (i + 1 < n) this._mkLeaf(k, this.faces[i], this.faces[i + 1], i, i + 1);
+                else if (isHard(this.pages[i])) this._mkLeaf(k, this.endpaper, this.faces[i], -1, i);   // tapa trasera: libro cerrado al final
+                else this._mkLeaf(k, this.faces[i], null, i, -1);
+            }
         } else {
-            for (i = 0; i < n; i++) this._mkLeaf(i, i, -1, true);
+            for (i = 0; i < n; i++) this._mkLeaf(i, this.faces[i], this.blanks[i], i, -1);
         }
         var count = 0;
         this.leaves.forEach(function (l) { if (l.flippable) count++; });
@@ -268,13 +320,11 @@
         this.stage.classList.toggle('is-single', this.mode === 'single');
     };
 
-    P._mkLeaf = function (k, ia, ib, blankBack) {
-        var A = this.faces[ia];
-        var B = ib >= 0 ? this.faces[ib] : (blankBack ? this.blanks[ia] : null);
-        var hard = isHard(this.pages[ia]) || (ib >= 0 && isHard(this.pages[ib]));
+    P._mkLeaf = function (k, A, B, pa, pb) {
         var n = this.pages.length;
+        var hard = (pa >= 0 && isHard(this.pages[pa])) || (pb >= 0 && isHard(this.pages[pb]));
         var leaf = {
-            k: k, a: A, b: B, hard: hard, wrap: null,
+            k: k, a: A, b: B, pa: pa, pb: pb, hard: hard, wrap: null,
             flippable: !!B && !(this.mode === 'single' && k === n - 1)
         };
         A.classList.add('is-right');
@@ -287,6 +337,22 @@
             leaf.wrap = w;
         }
         this.leaves.push(leaf);
+    };
+
+    // Índice de la hoja/estado (spread) que muestra una página real
+    P._spreadOfPage = function (idx) {
+        for (var k = 0; k < this.leaves.length; k++) {
+            if (this.leaves[k].pa === idx) return k;
+            if (this.leaves[k].pb === idx) return k + 1;
+        }
+        return 0;
+    };
+
+    P._refPage = function () {
+        var L = this.leaves, c = this.cur;
+        if (c >= 1 && L[c - 1] && L[c - 1].pb >= 0) return L[c - 1].pb;
+        if (L[c] && L[c].pa >= 0) return L[c].pa;
+        return 0;
     };
 
     P._shiftTarget = function (c) {
@@ -304,6 +370,8 @@
     };
 
     P.canFlip = function (dir) { return dir > 0 ? this.cur < this.maxCur : this.cur > 0; };
+
+    /* medición */
 
     P._fit = function () {
         var cw = this.container.clientWidth, ch = this.container.clientHeight;
@@ -346,16 +414,17 @@
         if (!cw || !ch) return;
         if (this._evalMode(false)) {
             this._settleNow();
-            var idx = this.mode === 'double' ? Math.max(2 * this.cur - 1, 0) : this.cur; 
+            var idx = this._refPage();   
             this.mode = this._newMode;
             this._buildLeaves();
-            this.cur = this.mode === 'double' ? Math.ceil(idx / 2) : idx;
-            this.cur = clamp(this.cur, 0, this.maxCur);
+            this.cur = clamp(this.mode === 'double' ? this._spreadOfPage(idx) : idx, 0, this.maxCur);
             this._emitChange();
         }
         this._fit();
         this.render();
     };
+
+    /* render */
 
     P.render = function () {
         if (!this.leaves) return;
@@ -380,6 +449,7 @@
         if (leaf.hard) {
             var w = leaf.wrap;
             w.style.display = visible ? 'block' : 'none';
+            setInert(w, !(flipped ? leaf.k === this.cur - 1 : leaf.k === this.cur));
             if (!visible) return;
             w.style.zIndex = z;
             w.style.transform = flipped ? 'rotateY(-180deg)' : 'rotateY(0deg)';
@@ -390,6 +460,7 @@
         var home = flipped ? leaf.b : leaf.a, other = flipped ? leaf.a : leaf.b;
         if (other) other.style.display = 'none';
         if (!home) return;
+        setInert(home, !(flipped ? leaf.k === this.cur - 1 : leaf.k === this.cur));
         if (!visible) { home.style.display = 'none'; return; }
         home.style.display = 'block';
         home.style.zIndex = z;
@@ -400,6 +471,8 @@
     P._placeActive = function (act) {
         var leaf = this.leaves[act.k];
         if (!leaf) return;
+        if (leaf.wrap) setInert(leaf.wrap, true);
+        else { setInert(leaf.a, true); if (leaf.b) setInert(leaf.b, true); }
         if (leaf.hard) this._placeHard(leaf, act); else this._placeSoft(leaf, act);
     };
 
@@ -410,6 +483,8 @@
         this.hsL.style.display = 'none';
         this.hsR.style.display = 'none';
     };
+
+    /* hojas duras: rotación rígida 3D */
 
     P._placeHard = function (leaf, act) {
         var W = this.W;
@@ -428,8 +503,8 @@
         if (leaf.b) leaf.b._shade.style.opacity = dark;
 
         var c = Math.cos(phiT), sw = W * 0.46;
-        var edgeR = W + W * Math.max(0, c);  
-        var edgeL = W + W * Math.min(0, c);  
+        var edgeR = W + W * Math.max(0, c);   
+        var edgeL = W + W * Math.min(0, c);   
         var op = f3(Math.pow(s, 0.9) * 0.95);
         this.hsR.style.display = 'block';
         this.hsR.style.left = f2(edgeR) + 'px';
@@ -438,6 +513,8 @@
         this.hsL.style.left = f2(edgeL - sw) + 'px';
         this.hsL.style.opacity = op;
     };
+
+    /* hojas blandas: doblez geométrico */
 
     P._clampP = function (C0, P) {
         var W = this.W, H = this.H, S = [[W, 0], [W, H]];
@@ -529,6 +606,7 @@
         var sA = a.kind === 'peek' ? 0.7 * a.amt : Math.pow(Math.sin(Math.PI * clamp(a.u, 0, 1)), 0.6);
         var n = g.n, mid = g.mid, ov, i;
 
+        // sombra sobre la página descubierta, pegada al pliegue
         ov = this.ovUnder;
         if (g.exposed.length >= 3) {
             ov.style.display = 'block';
@@ -538,6 +616,7 @@
             ov._g.style.transform = Mx.css(gradMatrix(mid, n));
         } else ov.style.display = 'none';
 
+        // brillo / curvatura de la solapa
         ov = this.ovFlap;
         ov.style.display = 'block';
         ov.style.clipPath = polyStr(g.flapWorld);
@@ -545,6 +624,7 @@
         ov._g.style.width = f2(g.maxDist + 8) + 'px';
         ov._g.style.transform = Mx.css(gradMatrix(mid, [-n[0], -n[1]]));
 
+        // sombra proyectada por la solapa (polígono difuminado en su caja mínima)
         var minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9, q;
         for (i = 0; i < g.flapWorld.length; i++) {
             q = g.flapWorld[i];
@@ -576,6 +656,8 @@
         this.blockR.style.setProperty('--edge', f2(clamp(N - flipped, 0, N) / N * 7) + 'px');
     };
 
+    /* interacción */
+
     P._bind = function () {
         var self = this, vp = this.viewport;
         this._h = {
@@ -606,6 +688,7 @@
         global.addEventListener('orientationchange', this._h.resize);
     };
 
+    // Zona bajo el puntero (coordenadas del libro)
     P._zoneAt = function (b) {
         var W = this.W, H = this.H;
         if (b[1] < 0 || b[1] > H) return null;
@@ -642,6 +725,7 @@
     P._onDown = function (e) {
         if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
         if (this.drag || this.anim) return;
+        if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea, iframe, label, [data-no-flip]')) return;
         var b = this._toBook(e.clientX, e.clientY);
         var z = this._zoneAt(b);
         if (!z) return;
@@ -665,12 +749,12 @@
         if (!d.started) {
             var slop = this.o.dragSlop;
             if (Math.hypot(dx, dy) < slop) return;
-            if (Math.abs(dx) < slop * 0.8) {          
+            if (Math.abs(dx) < slop * 0.8) {          // movimiento casi vertical: esperar o descartar
                 if (Math.hypot(dx, dy) > slop * 5) d.dead = true;
                 return;
             }
             var dir = (this.mode === 'single' || !d.dir) ? (dx < 0 ? 1 : -1) : d.dir;
-            if ((dir > 0 && dx > 0) || (dir < 0 && dx < 0)) { d.dead = true; return; }   
+            if ((dir > 0 && dx > 0) || (dir < 0 && dx < 0)) { d.dead = true; return; }   // sentido contrario
             if (!this.canFlip(dir)) { d.dead = true; return; }
             if (!this._startDrag(d, dir)) return;
         }
@@ -691,6 +775,7 @@
             if (snap) C0 = [dir > 0 ? 2 * W - 6 : 6, snap === 'top' ? 6 : H - 6];
             if (this.mode === 'single') g = clamp(2 * rel / (rel + 0.05 * W), 1, 2);
         } else {
+            // retroceso en una página: la hoja anterior entra desde fuera por la izquierda
             C0 = [8, clamp(b0[1], 8, H - 8)];
             g = (2 * W - 16) / (0.8 * W);
         }
@@ -732,7 +817,7 @@
         if (!a || a.kind !== 'flip') return;
         var dxs = (e.clientX - d.x0) / s, dys = (e.clientY - d.y0) / s;
         var span = a.Ps[0] - a.C0[0], u = a.u;
-        for (var i = 0; i < 4; i++) {           
+        for (var i = 0; i < 4; i++) {           // el libro se desplaza con la portada: resolver el bucle
             var sh = this._shiftFor(a, u) - d.shift0;
             var px = a.C0[0] + a.g * (dxs - sh);
             u = a.hard ? this._hardU(a, px) : clamp((px - a.C0[0]) / span, 0, 1);
@@ -793,6 +878,7 @@
         this._setPeek(want);
     };
 
+    /* "Asomar" la esquina al pasar el ratón */
     P._setPeek = function (z) {
         var cur = (this.active && this.active.kind === 'peek') ? this.active : null;
         if (!z) { if (cur) { cur.target = 0; cur.next = null; this._requestRender(); } return; }
@@ -813,6 +899,8 @@
             corner: z.corner, liftSign: z.corner === 'top' ? 1 : -1, amt: 0, target: 1, u: 0, next: null
         };
     };
+
+    /* --------------------------------------------------------------- físicas */
 
     P._release = function (commit, du) {
         var a = this.active;
@@ -848,7 +936,7 @@
             var acc = -an.omega * an.omega * (u - an.target) - 2 * an.zeta * an.omega * v;
             v += acc * h;
             u += v * h;
-            if (u > 1) { u = 1; v = -Math.abs(v) * 0.2; }       
+            if (u > 1) { u = 1; v = -Math.abs(v) * 0.2; }       // la hoja cae sobre la pila: pequeño rebote
             else if (u < 0) { u = 0; v = Math.abs(v) * 0.2; }
             rem -= h;
         }
@@ -875,6 +963,7 @@
         this._emitChange();
     };
 
+    // Resolver de inmediato cualquier gesto en curso (p. ej. al cambiar de modo)
     P._settleNow = function () {
         var a = this.active;
         if (a && a.kind === 'flip') {
@@ -966,9 +1055,10 @@
     };
 
     P.info = function () {
-        var n = this.pages.length, c = this.cur, pages, eff = this._effectiveCur();
+        var n = this.pages.length, c = this.cur, eff = this._effectiveCur(), L = this.leaves, pages;
         if (this.mode === 'double') {
-            var l = c >= 1 ? 2 * c - 1 : -1, r = 2 * c < n ? 2 * c : -1;
+            var l = (c >= 1 && L[c - 1]) ? L[c - 1].pb : -1;
+            var r = (c < L.length && L[c]) ? L[c].pa : -1;
             pages = [l >= 0 ? l + 1 : null, r >= 0 ? r + 1 : null];
         } else pages = [null, c + 1];
         return {

@@ -14,7 +14,7 @@
             l.rel = 'stylesheet';
             l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&display=swap';
             document.head.appendChild(l);
-        } catch (e) { /* sin red: se usan las fuentes del sistema */ }
+        } catch (e) {}
     }
 
     function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -27,7 +27,7 @@
             return 'Página ' + pad(r) + ' / ' + pad(n);
         }
         if (!l && r === 1) return 'Portada';
-        if (r === n) return 'Página ' + pad(l) + ' · Contraportada';
+        if (l === n && !r) return 'Contraportada';
         if (l && r) return 'Páginas ' + pad(l) + ' – ' + pad(r) + ' / ' + pad(n);
         return 'Página ' + pad(l || r) + ' / ' + pad(n);
     }
@@ -119,6 +119,6 @@
             if (e.key === 'Escape' && root.classList.contains('mag-pseudo-fs')) exitFs();
         });
 
-        window.magazine = book;
+        window.magazine = book; 
     });
 })();

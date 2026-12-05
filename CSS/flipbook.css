@@ -43,6 +43,7 @@ html.mag-js .book-container > .page {
     pointer-events: none;
 }
 
+/* Indicador de carga */
 html.mag-js:not(.mag-ready) .book-container::before {
     content: "Cargando revista…";
     position: absolute;
@@ -104,9 +105,9 @@ html.mag-ready .mag-viewport {
 }
 
 .mag-viewport:focus-visible {
-    outline: 2px solid rgba(154, 74, 46, .5);
+    outline: 1px dashed rgba(154, 74, 46, .35);
     outline-offset: -4px;
-    border-radius: 16px;
+    border-radius: 12px;
 }
 
 .mag-stage {
@@ -244,6 +245,31 @@ html.mag-ready .mag-viewport {
     pointer-events: none;
 }
 
+.mag-endpaper {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(120% 80% at 50% 0%, #34402a 0%, #1d2417 72%);
+}
+
+.mag-endpaper::before {
+    content: "";
+    position: absolute;
+    inset: 34px;
+    border: 1px solid rgba(246, 233, 208, .22);
+    outline: 1px solid rgba(246, 233, 208, .1);
+    outline-offset: 6px;
+}
+
+.mag-endpaper::after {
+    content: "\2726";
+    font: 400 22px/1 var(--serif);
+    color: rgba(246, 233, 208, .42);
+}
+
 .mag-blank {
     position: absolute;
     inset: 0;
@@ -293,6 +319,7 @@ html.mag-ready .mag-viewport {
     transform-origin: 0 0;
 }
 
+/* Sombra proyectada sobre la página que queda al descubierto, junto al pliegue */
 .mag-ov--under {
     z-index: 55;
 }
@@ -306,6 +333,7 @@ html.mag-ready .mag-viewport {
             rgba(26, 14, 4, 0) 100%);
 }
 
+/* Sombra que proyecta la solapa levantada */
 .mag-cast {
     position: absolute;
     display: none;
@@ -324,6 +352,7 @@ html.mag-ready .mag-viewport {
     background: rgba(24, 12, 3, .62);
 }
 
+/* Brillo y curvatura aparente de la solapa */
 .mag-ov--flap {
     z-index: 75;
 }
@@ -341,6 +370,7 @@ html.mag-ready .mag-viewport {
         linear-gradient(90deg, rgba(70, 48, 24, .08), rgba(70, 48, 24, .08));
 }
 
+/* Sombras de las tapas duras */
 .mag-hs {
     position: absolute;
     top: 0;
@@ -398,6 +428,8 @@ html.mag-ready .mag-viewport {
     color: transparent;
 }
 
+/* Categoría + título */
+
 .page-category {
     display: flex;
     align-items: center;
@@ -423,6 +455,8 @@ html.mag-ready .mag-viewport {
     text-wrap: balance;
 }
 
+/* Imagen principal de las páginas interiores */
+
 .page-content img {
     display: block;
     width: 100% !important;
@@ -434,6 +468,8 @@ html.mag-ready .mag-viewport {
         0 0 0 1px rgba(60, 40, 20, .1),
         0 8px 16px -8px rgba(60, 40, 20, .5);
 }
+
+/* Texto */
 
 .page-text {
     margin: 0 0 10px;
@@ -450,6 +486,8 @@ html.mag-ready .mag-viewport {
     font: 700 42px/.8 var(--serif);
     color: var(--accent);
 }
+
+/* Nota histórica */
 
 .history-note {
     display: flex;
@@ -471,6 +509,8 @@ html.mag-ready .mag-viewport {
     font: italic 400 12.5px/1.5 var(--serif);
     color: var(--ink-soft);
 }
+
+/* Folio */
 
 .page-number {
     position: absolute;
@@ -592,6 +632,8 @@ html.mag-ready .mag-viewport {
     color: rgba(248, 241, 227, .78);
 }
 
+/* ---------- Contraportada ---------- */
+
 .back-cover {
     background: #20281a;
 }
@@ -611,7 +653,7 @@ html.mag-ready .mag-viewport {
 }
 
 .back-cover-title {
-    margin: 28px 0 26px;
+    margin: auto 0 26px;
     font: 500 23px/1.3 var(--serif);
     text-align: center;
     color: #f6e9d0;
@@ -710,4 +752,189 @@ html.mag-failed .page {
     .mag-viewport {
         transition: none;
     }
+}
+
+.page .x-dl {
+    margin: 4px 0 6px;
+    font-size: 12.4px;
+    line-height: 1.4;
+}
+
+.page .x-dl div {
+    padding: 5px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.page .x-dl dt {
+    min-width: 36%;
+    font: 700 10px/1.6 var(--sans);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.page .x-dl dd {
+    color: var(--ink-soft);
+}
+
+.page .x-table {
+    margin: 6px 0 12px;
+    font-size: 12.6px;
+    border: 0;
+}
+
+.page .x-table th,
+.page .x-table td {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 9px 8px;
+}
+
+.page .x-table th {
+    background: none;
+    font: 700 10px/1 var(--sans);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+}
+
+.page .x-table td:last-child {
+    text-align: right;
+    font-weight: 600;
+}
+
+.page .x-pending {
+    opacity: .85;
+}
+
+.page .x-btn {
+    align-self: flex-start;
+    margin-top: 12px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: var(--green);
+    font: 600 11px/1 var(--sans);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 16px -8px rgba(60, 70, 30, .7);
+    transition: background .2s, transform .15s;
+}
+
+.page .x-btn:hover {
+    background: #46532c;
+    transform: translateY(-1px);
+}
+
+.page .x-steps {
+    margin: 6px 0 10px 18px;
+    font-size: 12.8px;
+    line-height: 1.5;
+    color: #3b332b;
+}
+
+.page .x-steps li {
+    margin-bottom: 3px;
+}
+
+.page .x-steps li::marker {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.page .x-route {
+    margin: 6px 0 12px;
+    font-size: 13px;
+}
+
+.page .x-route li {
+    border-left-color: var(--accent);
+    background: linear-gradient(90deg, rgba(154, 74, 46, .06), rgba(154, 74, 46, 0));
+    margin-bottom: 6px;
+}
+
+.page-content .x-carousel img {
+    height: 190px !important;
+    margin: 0 !important;
+}
+
+.page .x-carousel-nav {
+    margin-top: 8px;
+    font: 600 11px/1 var(--sans);
+    letter-spacing: .16em;
+    color: var(--ink-soft);
+}
+
+.page .x-carousel-nav button {
+    width: 34px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1;
+}
+
+.page .x-carousel-nav button:hover {
+    background: var(--paper-2);
+}
+
+.mag-video {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 150px;
+    margin-top: 12px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #2b2118 center / cover no-repeat;
+    box-shadow: 0 8px 16px -8px rgba(60, 40, 20, .55);
+    text-decoration: none;
+}
+
+.mag-video::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20, 12, 6, .1), rgba(20, 12, 6, .72));
+}
+
+.mag-video-play {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    width: 50px;
+    height: 50px;
+    margin: -25px 0 0 -25px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .92);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
+}
+
+.mag-video-play::after {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 15px;
+    border-left: 16px solid var(--accent);
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+}
+
+.mag-video-label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 10px;
+    text-align: center;
+    font: 600 10px/1 var(--sans);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.mag-video:hover .mag-video-play {
+    background: #fff;
 }
