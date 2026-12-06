@@ -2,14 +2,15 @@
 
 - Revista electrónica dedicada a la historia, arquitectura y patrimonio de la Hacienda San Antonio Tochatlaco, ubicada en Zempoala, Hidalgo, México.
 
-- Este proyecto forma parte de un trabajo de preparatoria para PAEC.
+- Este proyecto forma parte de un trabajo de preparatoria para PAEC de Preparatoria.
 
 ### Herramientas utilizadas
 
 - HTML
 - CSS
 - JavaScript
-- GitHub
+- GitHub (repositorio)
+- GitHub (para enlazar en pagina web)
 
 ### Estructura del proyecto
 
@@ -38,12 +39,14 @@ Tochatlaco-Digital/
 ├── LICENSE
 └── README.md
 
+(no quedo bien Xd)
+
 ### Enlace de la Revista
 
 - https://miguelaz-mx.github.io/Proyecto-escolar-PAEC/
 
 ### Autor
 
-- Hecho por el guapo Miguelaz (Miguel Angel)
+- Creado por el guapo de Miguel Angel.
 
-- GitHub: @miguelaz-mx
+- Desarrollado por [Miguelaz-mx](https://github.com/miguelaz-mx)
